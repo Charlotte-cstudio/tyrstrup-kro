@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Årshjul adgangstest · Tyrstrup Kro</title>
+<style>
+:root{--bg:#f6f2ec;--paper:#fffdf9;--fg:#2b2623;--muted:#6f655d;--line:#e4dbd0;--head:#1f1b18;--brass:#a87b4f;--ok:#3f6b4a}
+@media (prefers-color-scheme:dark){:root{--bg:#171412;--paper:#211d1a;--fg:#eee6dc;--muted:#a99d91;--line:#3a332d;--brass:#d9b48a;--ok:#8fc29b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Helvetica Neue",Arial,sans-serif}
+.band{background:var(--head);color:#f3ece3;padding:40px 0 32px}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+.ey{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d9b48a;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:36px;line-height:1.1;margin:0 0 10px}
+.band p{margin:0;color:#cfc4b8}
+main{padding:28px 0 48px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:18px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.ok{color:var(--ok);font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+ol{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
+button{margin-top:14px;font:600 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;border:0;border-radius:3px;background:#8a5f3c;color:#fffaf3;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;min-height:80px;margin-top:10px;font:15px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px}
+.small{font-size:14px;color:var(--muted)}
+</style></head><body>
+<header class="band"><div class="wrap"><p class="ey">Tyrstrup Kro · Årshjul</p><h1>Kan du åbne årshjulet herfra?</h1><p>En lille test, før årshjulet bliver et fælles værktøj. Intet her ændrer noget på hjemmesiden.</p></div></header>
+<main><div class="wrap">
+<section class="card"><h2><span class="ok">✓</span> Linket virker</h2><p>Kan du læse dette, kan du åbne siden uden at logge ind.</p>
+<dl><dt>Enhed</dt><dd id="dev">…</dd><dt>Browser</dt><dd id="br">…</dd><dt>Tidspunkt</dt><dd id="tid">…</dd></dl></section>
+<section class="card"><h2>Gør sådan her</h2><ol><li>Åbn linket på både telefon og computer.</li><li>Tryk på knappen nedenfor, så bliver dit svar kopieret.</li><li>Send svaret til Charlotte på sms eller mail.</li></ol>
+<textarea id="svar" readonly></textarea><button id="kopi">Kopiér mit svar</button><p class="small" id="msg"></p></section>
+<p class="small">Sendt af C Studio · testside 4. november 2026</p>
+</div></main>
+<script>
+var ua=navigator.userAgent,dev=/iPhone|Android.*Mobile/.test(ua)?'Telefon':/iPad|Tablet|Android/.test(ua)?'Tablet':'Computer';
+var br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)&&!/Edg\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Anden';
+var tid=new Date().toLocaleString('da-DK',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+document.getElementById('dev').textContent=dev;document.getElementById('br').textContent=br;document.getElementById('tid').textContent=tid;
+var t=document.getElementById('svar');t.value='Årshjul-testen virker. '+dev+', '+br+', '+tid+'.';
+document.getElementById('kopi').onclick=function(){var m=document.getElementById('msg');
+ if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){m.textContent='Kopieret. Send det til Charlotte.'},function(){t.select();m.textContent='Markér teksten og kopiér den.'})}else{t.select();m.textContent='Markér teksten og kopiér den.'}};
+</script>
+</body></html>
